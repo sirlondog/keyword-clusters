@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Фразы со словом «сборке»</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; color: #222; background: #fafafa; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .filters input, .filters select, .filters button { padding: 5px 8px; font-size: 13px; }
+  .filters input[type=text] { width: 260px; }
+  .cnt { font-weight: 600; font-size: 13px; }
+  table { border-collapse: collapse; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #2f4a6d; color: #fff; position: sticky; top: 0; cursor: pointer; user-select: none; }
+  td.n { text-align: right; white-space: nowrap; color: #666; }
+  td.c { text-align: center; }
+  td.ph { user-select: all; }
+  tr.sel td { background: #fff7c2; }
+  .wrap { max-height: 75vh; overflow: auto; border: 1px solid #ccc; }
+  .hint { font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+<h1>Фразы со словом «сборке»</h1>
+<div class="meta">Источник: sborke-phrases.csv. Колонка «Слово ПК» — «да», если в фразе есть отдельное слово «пк».</div>
+<div class="filters">
+  <input type="text" id="q" placeholder="Поиск по фразе…">
+  <select id="fpk">
+    <option value="">Все фразы</option>
+    <option value="да">Со словом ПК</option>
+    <option value="нет">Без слова ПК</option>
+  </select>
+  <select id="fgeo">
+    <option value="">Любое гео</option>
+    <option value="СПб">СПб</option>
+    <option value="Без гео">Без гео</option>
+  </select>
+  <select id="fint">
+    <option value="">Любой интент</option>
+    <option value="Транзакционный">Транзакционный</option>
+    <option value="Коммерческий">Коммерческий</option>
+    <option value="Информационный">Информационный</option>
+    <option value="Навигационный">Навигационный</option>
+    <option value="Общий">Общий</option>
+  </select>
+  <button id="copy">Скопировать видимые фразы</button>
+  <span class="cnt" id="cnt"></span>
+</div>
+<div class="hint">Клик по строке — выделить. Клик по заголовку — сортировка. «Скопировать» берёт только видимые фразы, по одной в строке.</div>
+<div class="wrap">
+<table id="t">
+<thead><tr>
+  <th>#</th><th>Фраза</th><th>Вхожд.</th><th>Слово ПК</th><th>Кластер</th><th>Подкластер</th><th>Интент</th><th>Гео</th>
+</tr></thead>
+<tbody>
+<tr data-pk="да"><td class="n">1</td><td class="ph">компании по сборке пк спб</td><td class="n">4</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">2</td><td class="ph">помощь в сборке пк</td><td class="n">4</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">3</td><td class="ph">компании по сборке пк</td><td class="n">3</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">4</td><td class="ph">компании по сборке пк в спб</td><td class="n">3</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">5</td><td class="ph">купить компьютер в сборке спб</td><td class="n">3</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">6</td><td class="ph">магазины по сборке пк в спб</td><td class="n">3</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">7</td><td class="ph">сервис по сборке пк</td><td class="n">3</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">8</td><td class="ph">компании по сборке компьютеров</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">9</td><td class="ph">компании по сборке компьютеров в спб</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">10</td><td class="ph">компьютер в сборке</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">11</td><td class="ph">компьютер в сборке купить</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">12</td><td class="ph">компьютер в сборке спб</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">13</td><td class="ph">компьютеры в сборке</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">14</td><td class="ph">консультация по сборке пк</td><td class="n">2</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">15</td><td class="ph">купить пк в сборке</td><td class="n">2</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">16</td><td class="ph">магазин по сборке компьютеров</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">17</td><td class="ph">помощь в сборке компьютера</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">18</td><td class="ph">сайт по сборке компьютера</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">19</td><td class="ph">сайт по сборке компьютеров</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">20</td><td class="ph">сайт по сборке пк</td><td class="n">2</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">21</td><td class="ph">стоимость услуги по сборке компьютера</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">22</td><td class="ph">услуги по сборке компьютеров спб</td><td class="n">2</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">23</td><td class="ph">услуги по сборке пк в спб</td><td class="n">2</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">24</td><td class="ph">фирмы по сборке пк спб</td><td class="n">2</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">25</td><td class="ph">5070 видеокарта компьютер в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">26</td><td class="ph">msi компьютер в сборке as</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">27</td><td class="ph">ателье по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">28</td><td class="ph">где проконсультироваться по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">29</td><td class="ph">игровой пк в сборке</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">30</td><td class="ph">игровые компьютеры в сборке спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">31</td><td class="ph">игровые пк в сборке</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">32</td><td class="ph">команда по сборке стильных и мощных компьютеров в санкт петербурге</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Мощный / для работы</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">33</td><td class="ph">комп в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">34</td><td class="ph">комп центры с питере по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">35</td><td class="ph">компании по сборке в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">36</td><td class="ph">компании по сборке игровых компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">37</td><td class="ph">компании по сборке игровых пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">38</td><td class="ph">компании по сборке пк в питере</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">39</td><td class="ph">компания по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">40</td><td class="ph">компания по сборке компьютеров в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">41</td><td class="ph">компания по сборке компьютеров санкт петербург</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">42</td><td class="ph">компания по сборке пк в спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">43</td><td class="ph">компания по сборке пк питер</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">44</td><td class="ph">компьютер в полной сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">45</td><td class="ph">компьютер в полной сборке цена</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">46</td><td class="ph">компьютер в сборке для работы</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Мощный / для работы</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">47</td><td class="ph">компьютер купить в сборке в санкт петербурге</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">48</td><td class="ph">компьютерный мастер по сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">49</td><td class="ph">компьютерный мастер по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">50</td><td class="ph">компьютеры в сборке спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">51</td><td class="ph">консультации по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">52</td><td class="ph">крупные сети по продаже и сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">53</td><td class="ph">купить игровой компьютер в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">54</td><td class="ph">купить компьютер в полной сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">55</td><td class="ph">купить компьютер в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">56</td><td class="ph">купить компьютер в сборке в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">57</td><td class="ph">купить компьютер в сборке для дизайнера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Мощный / для работы</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">58</td><td class="ph">купить компьютер в сборке до 7ок</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">59</td><td class="ph">купить компьютер в сборке оптическим приводом спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">60</td><td class="ph">купить компьютер в спб в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">61</td><td class="ph">купить компьютер по сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">62</td><td class="ph">купить компьютер спб в сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">63</td><td class="ph">купить пк в сборке спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">64</td><td class="ph">лучшая фирма по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">65</td><td class="ph">лучший комп для игр и школы по сборке до 100 тысяч санкт петербург</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">66</td><td class="ph">магазин компьютеров в спб с услугой по сборке</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">67</td><td class="ph">магазин по сборке пк в спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">68</td><td class="ph">магазин по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">69</td><td class="ph">магазины по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">70</td><td class="ph">магазины по сборке компьютеров в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">71</td><td class="ph">магазины по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">72</td><td class="ph">магазины по сборке пк в питере на карте</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">73</td><td class="ph">магазины по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">74</td><td class="ph">мастер по сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">75</td><td class="ph">мастер по сборке пк на дому спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>На заказ / под ключ</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">76</td><td class="ph">мастер по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">77</td><td class="ph">мастера по сборке компьютеров в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">78</td><td class="ph">мастерские по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">79</td><td class="ph">могу ли как самозанятый принимать заказы по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>На заказ / под ключ</td><td>Информационный</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">80</td><td class="ph">найти мастера по сборке игрового пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">81</td><td class="ph">официальный офис по сборке домашнего компьютера в санкт петербурге</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">82</td><td class="ph">пк в сборке</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">83</td><td class="ph">помощь в сборке игрового компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">84</td><td class="ph">помощь в сборке компьютера по комплектующим</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Из своих комплектующих</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">85</td><td class="ph">помощь в сборке компьютера спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">86</td><td class="ph">помощь в сборке пк компания</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">87</td><td class="ph">помощь в сборке пк онлайн</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">88</td><td class="ph">помощь по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">89</td><td class="ph">помощь при сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">90</td><td class="ph">помощь с сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">91</td><td class="ph">помощь с сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">92</td><td class="ph">порекомендуйте фирму по сборке компьютеров в петербурге</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">93</td><td class="ph">посоветоваться о сборке пк питер</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">94</td><td class="ph">репетитор по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">95</td><td class="ph">сайт по сборке игрового пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">96</td><td class="ph">сайт по сборке компьютера питер</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">97</td><td class="ph">сайт по сборке пк в спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">98</td><td class="ph">сайт по сборке пк с санкт петербург</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Онлайн / сайт / конфигуратор</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">99</td><td class="ph">сервис по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">100</td><td class="ph">сервисы по сборке игровых пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">101</td><td class="ph">сервисы по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">102</td><td class="ph">сервисы по сборке пк в мэпитере</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">103</td><td class="ph">сервисы по сборке пк в спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">104</td><td class="ph">сервисы по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">105</td><td class="ph">сколько стоит услуга по сборке компьютера и установке программ</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">106</td><td class="ph">сколько стоит услуга по сборке компьютера из комплектующих</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">107</td><td class="ph">сколько стоят услуги по сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">108</td><td class="ph">спб компании по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">109</td><td class="ph">спб магазины по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">110</td><td class="ph">специалист по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">111</td><td class="ph">стоимость работ по сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Мощный / для работы</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">112</td><td class="ph">стоимость работы мастера по сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Мощный / для работы</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">113</td><td class="ph">стоимость услуги по сборке компьютера спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Цена / стоимость</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">114</td><td class="ph">услуга в спб по подбору и сборке игрового компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">115</td><td class="ph">услуга по сборке компьютера</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">116</td><td class="ph">услуга по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">117</td><td class="ph">услуга по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">118</td><td class="ph">услуги по сборке компьютеров санкт петербург</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="да"><td class="n">119</td><td class="ph">услуги по сборке пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">120</td><td class="ph">услуги по сборке пк спб</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">121</td><td class="ph">фирма по сборке игровых компьютеров метро волковская биолаб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">122</td><td class="ph">фирма по сборке игровых пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">123</td><td class="ph">фирма по сборке компьютера на заказ</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>На заказ / под ключ</td><td>Транзакционный</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">124</td><td class="ph">фирма по сборке компьютера на заказ санкт петербург</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>На заказ / под ключ</td><td>Транзакционный</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">125</td><td class="ph">фирма по сборке компьютеров в санкт петербурге официальный</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">126</td><td class="ph">фирма по сборке компьютеров в спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">127</td><td class="ph">фирма по сборке компьютеров спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">128</td><td class="ph">фирма по сборке компьютеров тайм</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">129</td><td class="ph">фирмы в питере по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">130</td><td class="ph">фирмы по сборке игровых компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">131</td><td class="ph">фирмы по сборке компов</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">132</td><td class="ph">фирмы по сборке компьютеров</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Базовые (без модификатора)</td><td>Общий</td><td>Без гео</td></tr>
+<tr data-pk="да"><td class="n">133</td><td class="ph">хороший сервис по сборке игрового пк</td><td class="n">1</td><td class="c">да</td><td>Сборка ПК на заказ</td><td>Игровой</td><td>Коммерческий</td><td>Без гео</td></tr>
+<tr data-pk="нет"><td class="n">134</td><td class="ph">центр по сборке компьютеров спб</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Общий</td><td>СПб</td></tr>
+<tr data-pk="нет"><td class="n">135</td><td class="ph">центры по сборке компьютеров санкт петербург</td><td class="n">1</td><td class="c">нет</td><td>Сборка ПК на заказ</td><td>Компании и магазины</td><td>Общий</td><td>СПб</td></tr>
+</tbody>
+</table>
+</div>
+<script>
+(function() {
+  const tbody = document.querySelector('#t tbody');
+  const trs = Array.from(tbody.querySelectorAll('tr'));
+  const q = document.getElementById('q');
+  const fpk = document.getElementById('fpk');
+  const fgeo = document.getElementById('fgeo');
+  const fint = document.getElementById('fint');
+  const cnt = document.getElementById('cnt');
+
+  function visible() { return trs.filter(tr => tr.style.display !== 'none'); }
+
+  function apply() {
+    const text = q.value.trim().toLowerCase();
+    for (const tr of trs) {
+      const ok =
+        (!fpk.value || tr.dataset.pk === fpk.value) &&
+        (!fgeo.value || tr.cells[7].textContent === fgeo.value) &&
+        (!fint.value || tr.cells[6].textContent === fint.value) &&
+        (!text || tr.cells[1].textContent.toLowerCase().includes(text));
+      tr.style.display = ok ? '' : 'none';
+    }
+    cnt.textContent = 'Показано: ' + visible().length + ' из ' + trs.length;
+  }
+  [q, fpk, fgeo, fint].forEach(el => {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+  apply();
+
+  tbody.addEventListener('click', e => {
+    const tr = e.target.closest('tr');
+    if (tr) tr.classList.toggle('sel');
+  });
+
+  document.querySelectorAll('#t thead th').forEach((th, idx) => {
+    let asc = true;
+    th.addEventListener('click', () => {
+      const numeric = idx === 0 || idx === 2;
+      trs.sort((a, b) => {
+        const x = a.cells[idx].textContent.trim();
+        const y = b.cells[idx].textContent.trim();
+        const r = numeric ? (+x - +y) : x.localeCompare(y, 'ru');
+        return asc ? r : -r;
+      });
+      asc = !asc;
+      trs.forEach(tr => tbody.appendChild(tr));
+    });
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = visible().map(tr => tr.cells[1].textContent).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const btn = document.getElementById('copy');
+    btn.textContent = 'Скопировано: ' + visible().length;
+    setTimeout(() => btn.textContent = 'Скопировать видимые фразы', 1500);
+  });
+})();
+</script>
+</body>
+</html>
