@@ -46,3 +46,35 @@
 ## Онлайн-база ключей
 
 `data/keywords.json` — база ключей для сайта https://sirlondog.github.io/keyword-base/ (код: `sirlondog/keyword-base`). Сайт сам сохраняет туда изменения, вручную файл лучше не править. Первичное наполнение собрано скриптом `tools/build_initial_db.py` из текущих CSV/XLSX.
+
+## Сбор частотности Wordstat
+
+Сайт записывает задание в `data/wordstat-job.json`; workflow `.github/workflows/wordstat.yml`
+запускает `tools/wordstat.py`, который запрашивает XMLRiver и пишет результат в поле `w` фраз:
+
+```json
+"w": { "b": 2292, "q": 140, "e": 194, "r": "10174", "d": "2026-11-24" }
+```
+
+Ключи API хранятся в GitHub Secrets `XMLRIVER_USER` и `XMLRIVER_KEY`, в сайт и в репозиторий
+не попадают. Можно запустить сбор вручную: Actions → «Wordstat — сбор частотность» → Run workflow,
+предварительно положив в `data/wordstat-job.json` задание вида:
+
+```json
+{
+  "id": "ws_……",
+  "status": "queued",
+  "created": "2026-11-24T14:00:00Z",
+  "heartbeat": "2026-11-24T14:00:00Z",
+  "types": ["b", "q"],
+  "region": "10174",
+  "total": 1,
+  "done": 0,
+  "phrases": ["сборка пк спб"]
+}
+```
+
+Прогресс коммитится пачками по 250 фраз; отмена с сайта меняет статус на `cancel` (или `cancelled`,
+если задание ещё не началось). При таймауте/сбое шаг `--fail` помечает задание как `error`.
+Число потоков задаётся переменной репозитория `XMLRIVER_THREADS` (по умолчанию 5),
+размер пачки — `BATCH` в `tools/wordstat.py` (по умолчанию 250).
