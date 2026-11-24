@@ -1,8 +1,8 @@
 {
  "id": "ws_mwutp69e3mdl",
- "status": "queued",
+ "status": "running",
  "created": "2026-11-24T15:01:53.522Z",
- "heartbeat": "2026-11-24T15:01:53.522Z",
+ "heartbeat": "2026-11-24T15:02:00+00:00",
  "types": [
   "b"
  ],
@@ -1033,5 +1033,7 @@
   "sf64t357ru 01 системный блок купить в спб",
   "so dimm 72pin 3.3v купить",
   "thinkbook 16p купить спб"
- ]
+ ],
+ "started": "2026-11-24T15:02:00+00:00",
+ "failed": 0
 }
