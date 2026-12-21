@@ -5,7 +5,8 @@
     {"id":"c_sobrat","name":"Собрать компьютер"},
     {"id":"c_kupit","name":"Купить компьютер"},
     {"id":"c_mwut4pj8cjw6","name":"сборке пк"},
-    {"id":"c_mwutc6nc5krl","name":"Комп"}
+    {"id":"c_mwutc6nc5krl","name":"Комп"},
+    {"id":"c_mxx1fk42c549","name":"21.12.2026_купить_компьютер"}
   ],
   "lists":[
     {"id":"l_minus","name":"Минус-слова","purpose":"Минус-слова: самостоятельная сборка, инструкции, обучение (из minus-words.txt)","items":[
