@@ -14,8 +14,7 @@
     {"id":"c_mxx2vmgx9gq7","name":"сбор_компьютер"},
     {"id":"c_mxx329yj4zfl","name":"11170_1_КОМПЬЮТЕР_ЗАКАЗ_21.12.2026"},
     {"id":"c_mxx359hkqm12","name":"сборку_компьютер"},
-    {"id":"c_mxx6evonse3x","name":"купить_системный"},
-    {"id":"c_mxx6imypmk8q","name":"111","p":"c_kupit"}
+    {"id":"c_mxx6evonse3x","name":"купить_системный"}
   ],
   "lists":[
     {"id":"l_minus","name":"Минус-слова","purpose":"Минус-слова: самостоятельная сборка, инструкции, обучение (из minus-words.txt)","items":[
